@@ -21,17 +21,17 @@ const ChatBubble = React.memo(function ChatBubble({
     <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
       <div
         data-testid={testId}
-        className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+        className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-5 py-3.5 text-sm leading-relaxed transition-all ${
           isUser
-            ? "bg-violet-600 text-white rounded-br-none shadow-lg focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
-            : "bg-slate-800/80 text-slate-200 border border-slate-700/50 rounded-bl-none shadow-md whitespace-pre-line focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+            ? "bg-primary text-white rounded-br-none shadow-md shadow-primary/20"
+            : "bg-white text-slate-800 border border-slate-200 rounded-bl-none shadow-sm whitespace-pre-line"
         }`}
       >
         {message === "" ? (
-          <div className="flex items-center gap-1 py-1">
-            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+          <div className="flex items-center gap-1.5 py-1">
+            <span className={`w-2 h-2 rounded-full animate-bounce ${isUser ? 'bg-white/50' : 'bg-slate-300'}`} style={{ animationDelay: "0ms" }} />
+            <span className={`w-2 h-2 rounded-full animate-bounce ${isUser ? 'bg-white/50' : 'bg-slate-300'}`} style={{ animationDelay: "150ms" }} />
+            <span className={`w-2 h-2 rounded-full animate-bounce ${isUser ? 'bg-white/50' : 'bg-slate-300'}`} style={{ animationDelay: "300ms" }} />
           </div>
         ) : (
           message
@@ -212,34 +212,34 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 text-slate-50 flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <span className="w-10 h-10 border-4 border-violet-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-slate-400">Opening Saathi chatroom...</p>
+          <span className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+          <p className="text-slate-500 font-medium">Opening Saathi chatroom...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-900 text-slate-50 relative overflow-hidden h-[calc(100vh-64px)]">
+    <div className="flex-1 flex flex-col bg-background text-foreground relative overflow-hidden h-[calc(100vh-64px)]">
       {/* Background gradients */}
-      <div className="absolute top-[10%] left-[-10%] w-[35%] h-[35%] rounded-full bg-violet-600/10 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[-10%] w-[35%] h-[35%] rounded-full bg-emerald-600/10 blur-[100px] pointer-events-none" />
+      <div className="absolute top-[10%] left-[-10%] w-[35%] h-[35%] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-[10%] right-[-10%] w-[35%] h-[35%] rounded-full bg-secondary/5 blur-[100px] pointer-events-none" />
 
       {/* Main chat workspace */}
       <div className="max-w-4xl w-full mx-auto flex-1 flex flex-col p-4 z-10 overflow-hidden">
         
         {/* Active Context Bar */}
-        <div className="bg-slate-800/40 border border-slate-700/30 p-3 rounded-2xl flex items-center justify-between mb-4 backdrop-blur-md hover:bg-white/10 hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/10 transition-all duration-300">
-          <div className="flex items-center gap-2">
+        <div className="bg-white/80 border border-slate-200/80 shadow-sm p-3.5 rounded-2xl flex items-center justify-between mb-4 backdrop-blur-md transition-all duration-300 hover:shadow-md">
+          <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-            <span className="text-xs text-slate-400 font-medium">
-              Connecting with <strong className="text-violet-300">ExamSaathi AI</strong>
+            <span className="text-sm text-slate-600 font-medium">
+              Connecting with <strong className="text-primary font-bold">ExamSaathi AI</strong>
             </span>
           </div>
           {profile && (
-            <span className="text-[11px] text-slate-500 font-medium">
+            <span className="text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1 rounded-full">
               {profile.examType} Prep • {profile.studyHours}h goal
             </span>
           )}
@@ -251,7 +251,7 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
           aria-atomic="false"
           aria-label="Chat conversation"
           role="log"
-          className="flex-1 overflow-y-auto space-y-4 pr-2 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent"
+          className="flex-1 overflow-y-auto space-y-5 pr-2 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent py-4"
         >
           {messages.map((msg, index) => (
             <ChatBubble 
@@ -263,11 +263,11 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
           ))}
           {isTyping && messages[messages.length - 1]?.role === "user" && (
             <div className="flex justify-start">
-              <div className="bg-slate-800/80 text-slate-200 border border-slate-700/50 rounded-2xl rounded-bl-none px-4 py-3 shadow-md">
-                <div className="flex items-center gap-1 py-1">
-                  <span className="w-1.5 h-1.5 bg-violet-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="w-1.5 h-1.5 bg-violet-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="w-1.5 h-1.5 bg-violet-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+              <div className="bg-white text-slate-800 border border-slate-200 rounded-2xl rounded-bl-none px-5 py-3.5 shadow-sm">
+                <div className="flex items-center gap-1.5 py-1">
+                  <span className="w-2 h-2 bg-primary/40 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="w-2 h-2 bg-primary/80 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             </div>
@@ -276,11 +276,11 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
         </div>
 
         {/* Input & Presets section */}
-        <div className="mt-4 space-y-4">
+        <div className="mt-2 space-y-4 pb-2">
           
           {/* Quick replies */}
           {messages.length === 1 && (
-            <div className="flex flex-wrap gap-2 py-1">
+            <div className="flex flex-wrap gap-2.5 py-1">
               {quickReplies.map((preset) => {
                 const triggerText = getQuickReplyMessageText(preset);
                 const testId = getQuickReplyTestId(preset);
@@ -290,7 +290,7 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
                     data-testid={testId}
                     aria-label={`Quick reply: ${preset}`}
                     onClick={() => handleSend(triggerText)}
-                    className="text-xs bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/50 text-slate-300 hover:text-white px-3 py-2 rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                    className="text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 hover:border-slate-300 px-4 py-2.5 rounded-full shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20"
                   >
                     {preset}
                   </button>
@@ -305,7 +305,7 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
               e.preventDefault();
               handleSend(input);
             }}
-            className="flex items-center gap-2 bg-slate-800/40 border border-slate-700/50 p-2 rounded-2xl backdrop-blur-md"
+            className="flex items-center gap-3 bg-white/90 border border-slate-200/80 p-2.5 rounded-3xl backdrop-blur-xl shadow-lg shadow-slate-200/50"
           >
             <input
               type="text"
@@ -314,14 +314,14 @@ Aaj aap kaisa feel kar rahe ho? Agar koi tension hai, self-doubt hai ya bas stud
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type in English or Hinglish..."
-              className="flex-1 bg-transparent px-3 py-2 text-sm text-slate-200 focus:outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 rounded-xl"
+              className="flex-1 bg-transparent px-4 py-2 text-base text-slate-900 focus:outline-none placeholder:text-slate-400 font-medium"
             />
             <Button
               type="submit"
               data-testid="send-btn"
               aria-label="Send message to AI coach"
               disabled={!input.trim() || isTyping}
-              className="bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-4 py-2 text-sm transition-transform hover:scale-105 shrink-0 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-6 font-semibold shadow-md shadow-primary/20 transition-all hover:scale-105 shrink-0 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:hover:scale-100"
             >
               Send
             </Button>

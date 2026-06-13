@@ -36,18 +36,18 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-slate-900/70 backdrop-blur-md border-b border-slate-800">
+    <nav className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/dashboard" className="text-xl font-bold bg-gradient-to-r from-violet-400 to-emerald-400 bg-clip-text text-transparent flex items-center gap-2">
+          <Link href="/dashboard" className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent flex items-center gap-2">
             <span>🧠</span>
             <span className="hidden sm:inline">ExamSaathi AI</span>
           </Link>
           {profile && (
             <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium border transition-all ${
               daysLeft < 30 
-                ? 'bg-amber-500/20 border-amber-500/30 text-amber-400 animate-pulse' 
-                : 'bg-violet-500/20 border-violet-500/30 text-violet-400'
+                ? 'bg-amber-100 border-amber-200 text-amber-700 animate-pulse' 
+                : 'bg-primary/10 border-primary/20 text-primary'
             }`}>
               {profile.examType} ({daysLeft}d left)
             </span>
@@ -63,8 +63,8 @@ export default function Navigation() {
                 href={link.href}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-violet-600/20 text-violet-300 border border-violet-500/20"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent"
+                    ? "bg-primary/10 text-primary border border-primary/20"
+                    : "text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-transparent"
                 }`}
               >
                 <span>{link.icon}</span>
@@ -75,9 +75,9 @@ export default function Navigation() {
         </div>
 
         {profile && (
-          <div className="hidden sm:flex items-center gap-2 text-sm text-slate-300 border-l border-slate-800 pl-4">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Aspirant: <strong className="text-slate-100 font-semibold">{profile.name}</strong></span>
+          <div className="hidden sm:flex items-center gap-2 text-sm text-slate-500 border-l border-slate-200 pl-4">
+            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <span>Aspirant: <strong className="text-slate-900 font-semibold">{profile.name}</strong></span>
           </div>
         )}
       </div>

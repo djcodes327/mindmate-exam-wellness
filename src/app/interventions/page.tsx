@@ -14,7 +14,7 @@ const GROUNDING_STEPS = [
     title: "5 Things You Can See",
     description: "Look around you. Identify 5 objects in your immediate environment (e.g., a book, a laptop, a coffee mug, a window, a pen).",
     emoji: "👁️",
-    color: "from-blue-500/20 to-blue-600/5",
+    color: "from-blue-50 to-blue-100/50 border-blue-200 text-blue-900",
     sense: "see",
   },
   {
@@ -22,7 +22,7 @@ const GROUNDING_STEPS = [
     title: "4 Things You Can Feel",
     description: "Bring awareness to your physical body. Name 4 sensations (e.g., the texture of your desk, your feet resting on the ground, your shirt on your shoulders, the breeze from the fan).",
     emoji: "🖐️",
-    color: "from-purple-500/20 to-purple-600/5",
+    color: "from-purple-50 to-purple-100/50 border-purple-200 text-purple-900",
     sense: "feel",
   },
   {
@@ -30,7 +30,7 @@ const GROUNDING_STEPS = [
     title: "3 Things You Can Hear",
     description: "Close your eyes and listen. Name 3 sounds you can hear in your room or outside (e.g., fan hum, keyboard clicks, distant birds).",
     emoji: "👂",
-    color: "from-indigo-500/20 to-indigo-600/5",
+    color: "from-indigo-50 to-indigo-100/50 border-indigo-200 text-indigo-900",
     sense: "hear",
   },
   {
@@ -38,7 +38,7 @@ const GROUNDING_STEPS = [
     title: "2 Things You Can Smell",
     description: "Take a deep sniff. Identify 2 aromas in your workspace (e.g., book pages, coffee aroma, scent of soap, fresh air).",
     emoji: "👃",
-    color: "from-amber-500/20 to-amber-600/5",
+    color: "from-amber-50 to-amber-100/50 border-amber-200 text-amber-900",
     sense: "smell",
   },
   {
@@ -46,7 +46,7 @@ const GROUNDING_STEPS = [
     title: "1 Thing You Can Taste",
     description: "Focus on your mouth. Name 1 taste (e.g., remaining taste of mint, a sip of water, or simply the neutral state of your tongue).",
     emoji: "👅",
-    color: "from-emerald-500/20 to-emerald-600/5",
+    color: "from-emerald-50 to-emerald-100/50 border-emerald-200 text-emerald-900",
     sense: "taste",
   },
 ];
@@ -65,15 +65,15 @@ const BreathingCircle = React.memo(function BreathingCircle({ phase, ringVariant
       aria-label={`Animated breathing circle, currently in ${phase} phase`}
     >
       {/* Outer glowing pulsing border */}
-      <div className="absolute inset-0 border border-slate-700/50 rounded-full animate-pulse pointer-events-none" />
+      <div className="absolute inset-0 border-2 border-slate-100 rounded-full animate-[pulse_3s_ease-in-out_infinite] pointer-events-none" />
       
       {/* Inner dynamic breathing core */}
       <motion.div
         animate={phase}
         variants={ringVariants}
-        className="w-40 h-40 rounded-full flex flex-col items-center justify-center shadow-lg border border-white/10 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+        className="w-40 h-40 rounded-full flex flex-col items-center justify-center shadow-lg border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
       >
-        <span className="text-md font-bold text-white uppercase tracking-wider">
+        <span className={`text-lg font-extrabold uppercase tracking-wider ${phase === 'idle' ? 'text-primary' : 'text-white'}`}>
           {phase === "idle" && "Ready"}
           {phase === "inhale" && "Inhale"}
           {phase === "hold-in" && "Hold"}
@@ -102,11 +102,11 @@ const GroundingStep = React.memo(function GroundingStep({ stepNum, title, descri
       exit={{ opacity: 0, x: -20 }}
       data-testid={`grounding-step-${stepNum}`}
       aria-label={`Grounding step ${stepNum}: name ${stepNum} things you can ${sense}`}
-      className={`bg-gradient-to-br ${color} border border-slate-700/30 p-6 rounded-2xl flex-1 flex flex-col justify-center items-center text-center space-y-4`}
+      className={`bg-gradient-to-br ${color} border p-8 rounded-3xl flex-1 flex flex-col justify-center items-center text-center space-y-5 shadow-sm`}
     >
-      <span className="text-5xl">{emoji}</span>
-      <h4 className="text-2xl font-bold text-white">{title}</h4>
-      <p className="text-slate-300 text-sm leading-relaxed max-w-md">
+      <span className="text-6xl drop-shadow-sm">{emoji}</span>
+      <h4 className="text-3xl font-extrabold tracking-tight opacity-90">{title}</h4>
+      <p className="text-sm leading-relaxed max-w-md font-medium opacity-80">
         {description}
       </p>
     </motion.div>
@@ -206,64 +206,64 @@ export default function Interventions() {
 
   // Breathing Ring variants
   const ringVariants = useMemo(() => ({
-    idle: { scale: 1, backgroundColor: "rgba(139, 92, 246, 0.2)" },
+    idle: { scale: 1, backgroundColor: "rgba(79, 70, 229, 0.1)" }, // Very light primary
     inhale: { 
       scale: 1.5, 
-      backgroundColor: "rgba(16, 185, 129, 0.4)",
+      backgroundColor: "rgba(16, 185, 129, 0.9)", // Emerald
       transition: { duration: 4, ease: "easeInOut" as const }
     },
     "hold-in": { 
       scale: 1.5, 
-      backgroundColor: "rgba(59, 130, 246, 0.4)",
+      backgroundColor: "rgba(59, 130, 246, 0.9)", // Blue
       transition: { duration: 4 }
     },
     exhale: { 
       scale: 1.0, 
-      backgroundColor: "rgba(139, 92, 246, 0.4)",
+      backgroundColor: "rgba(79, 70, 229, 0.9)", // Indigo
       transition: { duration: 4, ease: "easeInOut" as const }
     },
     "hold-out": { 
       scale: 1.0, 
-      backgroundColor: "rgba(59, 130, 246, 0.2)",
+      backgroundColor: "rgba(14, 165, 233, 0.8)", // Sky
       transition: { duration: 4 }
     }
   }), []);
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-50 p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground p-6 relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-violet-600/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-emerald-600/10 blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto space-y-8 z-10 relative">
         {/* Header */}
         <header className="text-center space-y-2 pb-4">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-emerald-400">
+          <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">
             Wellness Toolkit
           </h1>
-          <p className="text-slate-400 max-w-lg mx-auto">
+          <p className="text-slate-500 font-medium max-w-lg mx-auto">
             Take a 2-minute mindful reset to lower anxiety, release study tension, and clear your thoughts.
           </p>
         </header>
 
         {/* Tab selection */}
         <div className="flex justify-center">
-          <div className="bg-slate-800/80 p-1 rounded-2xl border border-slate-700/50 flex gap-1">
+          <div className="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 flex gap-1 shadow-sm backdrop-blur-sm">
             <button
               onClick={() => { setActiveTab("breathing"); stopBreathing(); }}
-              className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 ${activeTab === "breathing" ? "bg-violet-600 text-white shadow" : "text-slate-400 hover:text-white"}`}
+              className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${activeTab === "breathing" ? "bg-white text-primary shadow-sm border border-slate-200" : "text-slate-500 hover:text-slate-900 hover:bg-slate-50/50"}`}
             >
               🧘 Box Breathing
             </button>
             <button
               onClick={() => { setActiveTab("grounding"); setGroundingStep(0); }}
-              className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 ${activeTab === "grounding" ? "bg-violet-600 text-white shadow" : "text-slate-400 hover:text-white"}`}
+              className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${activeTab === "grounding" ? "bg-white text-primary shadow-sm border border-slate-200" : "text-slate-500 hover:text-slate-900 hover:bg-slate-50/50"}`}
             >
               🖐️ 5-4-3-2-1 Grounding
             </button>
             <button
               onClick={() => { setActiveTab("pomodoro"); stopBreathing(); }}
-              className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 ${activeTab === "pomodoro" ? "bg-violet-600 text-white shadow" : "text-slate-400 hover:text-white"}`}
+              className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${activeTab === "pomodoro" ? "bg-white text-primary shadow-sm border border-slate-200" : "text-slate-500 hover:text-slate-900 hover:bg-slate-50/50"}`}
             >
               ⏱️ Pomodoro Focus
             </button>
@@ -271,7 +271,7 @@ export default function Interventions() {
         </div>
 
         {/* Toolkit Workspace */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-8 backdrop-blur-md shadow-2xl min-h-[460px] flex flex-col justify-center items-center hover:bg-white/10 hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/10 transition-all duration-300">
+        <div className="bg-white border border-slate-200 rounded-3xl p-10 shadow-xl shadow-slate-200/50 min-h-[460px] flex flex-col justify-center items-center transition-all duration-300">
           
           <AnimatePresence mode="wait">
             
@@ -284,22 +284,22 @@ export default function Interventions() {
                 exit={{ opacity: 0, y: -15 }}
                 className="w-full flex flex-col items-center justify-between min-h-[350px]"
               >
-                <div className="text-center space-y-1 mb-6">
-                  <h3 className="text-xl font-bold">Resonant Box Breathing</h3>
-                  <p className="text-slate-400 text-xs max-w-sm">
+                <div className="text-center space-y-2 mb-6">
+                  <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">Resonant Box Breathing</h3>
+                  <p className="text-slate-500 text-sm font-medium max-w-sm">
                     Inhale (4s) → Hold (4s) → Exhale (4s) → Hold (4s). Used by navy seals to reset focus.
                   </p>
                 </div>
 
                 <BreathingCircle phase={bState} ringVariants={ringVariants} />
 
-                <div className="w-full max-w-xs flex flex-col items-center gap-4 mt-4">
+                <div className="w-full max-w-xs flex flex-col items-center gap-4 mt-6">
                   {bState !== "idle" && (
                     <div className="text-center space-y-1">
-                      <span className="text-2xl font-bold text-emerald-400 font-mono">
+                      <span className="text-3xl font-black text-accent font-mono tracking-tighter drop-shadow-sm">
                         {formatTime(secondsLeft)}
                       </span>
-                      <p className="text-xs text-slate-500">Remaining session time</p>
+                      <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Remaining session time</p>
                     </div>
                   )}
 
@@ -308,7 +308,7 @@ export default function Interventions() {
                       data-testid="start-breathing-btn"
                       aria-label="Start 4-second box breathing exercise"
                       onClick={startBreathing}
-                      className="w-full bg-violet-600 hover:bg-violet-500 text-white rounded-full py-6 text-md font-semibold transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                      className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-6 text-md font-bold shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                     >
                       Start 2-Min Session
                     </Button>
@@ -317,7 +317,7 @@ export default function Interventions() {
                       aria-label="Stop box breathing exercise"
                       onClick={stopBreathing}
                       variant="outline"
-                      className="w-full border-red-500/50 text-red-400 hover:text-white hover:bg-red-900/40 rounded-full py-6 text-md font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                      className="w-full bg-red-50 border border-red-200 text-red-600 hover:text-red-700 hover:bg-red-100 rounded-full py-6 text-md font-bold focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
                     >
                       End Exercise
                     </Button>
@@ -337,16 +337,16 @@ export default function Interventions() {
               >
                 {groundingStep === 0 ? (
                   <div className="text-center space-y-6 flex-1 flex flex-col justify-center items-center">
-                    <span className="text-5xl">🖐️</span>
+                    <span className="text-6xl drop-shadow-sm">🖐️</span>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-bold">5-4-3-2-1 Grounding</h3>
-                      <p className="text-slate-400 text-sm max-w-sm mx-auto">
+                      <h3 className="text-3xl font-extrabold text-slate-900 tracking-tight">5-4-3-2-1 Grounding</h3>
+                      <p className="text-slate-500 font-medium text-base max-w-sm mx-auto leading-relaxed">
                         This sensory awareness exercise helps ground your mind back into the present moment and pull you out of anxiety cycles.
                       </p>
                     </div>
                     <Button
                       onClick={() => setGroundingStep(1)}
-                      className="bg-violet-600 hover:bg-violet-500 text-white rounded-full px-12 py-6 text-md transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                      className="bg-primary hover:bg-primary/90 text-white rounded-full px-12 py-6 text-lg font-bold shadow-lg shadow-primary/20 transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 mt-4"
                     >
                       Begin Grounding
                     </Button>
@@ -354,7 +354,7 @@ export default function Interventions() {
                 ) : groundingStep <= 5 ? (
                   <div className="flex-1 flex flex-col justify-between h-full">
                     {/* Progress tracking */}
-                    <div className="flex justify-between items-center text-xs text-slate-500 mb-6 font-medium">
+                    <div className="flex justify-between items-center text-xs text-slate-400 mb-6 font-bold uppercase tracking-wider">
                       <span>Step {groundingStep} of 5</span>
                       <span>{6 - groundingStep} senses remaining</span>
                     </div>
@@ -370,15 +370,15 @@ export default function Interventions() {
 
                     <div className="flex justify-between items-center gap-4 mt-8">
                       <Button
-                        variant="ghost"
+                        variant="outline"
                         onClick={() => setGroundingStep((s) => s - 1)}
-                        className="text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                        className="bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-full px-6 font-semibold"
                       >
                         Back
                       </Button>
                       <Button
                         onClick={() => setGroundingStep((s) => s + 1)}
-                        className="bg-violet-600 hover:bg-violet-500 text-white rounded-full px-8 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                        className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 shadow-md shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 font-bold"
                       >
                         {groundingStep === 5 ? "Finish" : "Next Sense"}
                       </Button>
@@ -390,24 +390,24 @@ export default function Interventions() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center space-y-6 flex-1 flex flex-col justify-center items-center"
                   >
-                    <span className="text-5xl">✨</span>
+                    <span className="text-6xl drop-shadow-sm">✨</span>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-bold">You are grounded.</h3>
-                      <p className="text-slate-400 text-sm max-w-md mx-auto">
+                      <h3 className="text-3xl font-extrabold text-slate-900 tracking-tight">You are grounded.</h3>
+                      <p className="text-slate-500 text-base font-medium max-w-md mx-auto leading-relaxed">
                         Your heart rate and cortisol levels have dropped. Bring this calm, focused energy back with you to your desk. You can do this!
                       </p>
                     </div>
-                    <div className="flex gap-4">
+                    <div className="flex gap-4 mt-4">
                       <Button
                         variant="outline"
                         onClick={() => setGroundingStep(0)}
-                        className="border-slate-700 text-slate-300 hover:text-white rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                        className="bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-full font-semibold focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 shadow-sm"
                       >
                         Repeat Grounding
                       </Button>
                       <Button
                         onClick={() => router.push("/dashboard")}
-                        className="bg-emerald-600 hover:bg-emerald-500 text-white rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                        className="bg-accent hover:bg-accent/90 text-white rounded-full shadow-md shadow-accent/20 font-bold focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
                       >
                         Return to Dashboard
                       </Button>
@@ -426,21 +426,21 @@ export default function Interventions() {
                 exit={{ opacity: 0, y: -15 }}
                 className="w-full flex flex-col items-center justify-between min-h-[350px]"
               >
-                <div className="text-center space-y-1 mb-6">
-                  <h3 className="text-xl font-bold">Pomodoro Focus Timer</h3>
-                  <p className="text-slate-400 text-xs max-w-sm">
+                <div className="text-center space-y-2 mb-8">
+                  <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">Pomodoro Focus Timer</h3>
+                  <p className="text-slate-500 text-sm font-medium max-w-sm">
                     25 minutes of deep focus, then a well-earned break.
                   </p>
                 </div>
 
                 {/* Circular progress ring — pure CSS/SVG */}
-                <div className="flex flex-col items-center gap-6" data-testid="pomodoro-timer">
-                  <div className="relative w-40 h-40">
-                    <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="6"/>
+                <div className="flex flex-col items-center gap-8" data-testid="pomodoro-timer">
+                  <div className="relative w-48 h-48">
+                    <svg className="w-full h-full -rotate-90 drop-shadow-sm" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#F1F5F9" strokeWidth="6"/>
                       <circle 
                         cx="50" cy="50" r="45" fill="none"
-                        stroke="#8B5CF6" strokeWidth="6"
+                        stroke="#4F46E5" strokeWidth="6"
                         strokeLinecap="round"
                         strokeDasharray="282.7"
                         strokeDashoffset={282.7 * (1 - pomodoroSeconds / 1500)}
@@ -449,14 +449,14 @@ export default function Interventions() {
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                       <span 
-                        className="text-3xl font-mono font-bold text-white animate-pulse"
+                        className={`text-4xl font-mono font-black tracking-tighter ${pomodoroActive ? 'text-primary' : 'text-slate-900'}`}
                         aria-live="polite"
                         aria-label={`${Math.floor(pomodoroSeconds/60)} minutes ${pomodoroSeconds%60} seconds remaining`}
                       >
                         {String(Math.floor(pomodoroSeconds / 60)).padStart(2,'0')}:
                         {String(pomodoroSeconds % 60).padStart(2,'0')}
                       </span>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-widest mt-1">
+                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">
                         {pomodoroActive ? 'Focus time' : 'Ready'}
                       </span>
                     </div>
@@ -465,10 +465,10 @@ export default function Interventions() {
                   {pomodoroSeconds === 0 ? (
                     <div 
                       role="alert"
-                      className="text-center p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20"
+                      className="text-center p-5 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm"
                     >
-                      <p className="text-emerald-400 font-medium text-sm">
-                        Great work! Take a 5-minute break. 🎉
+                      <p className="text-emerald-700 font-bold text-base flex items-center justify-center gap-2">
+                        <span>🎉</span> Great work! Take a 5-minute break.
                       </p>
                     </div>
                   ) : (
@@ -476,7 +476,7 @@ export default function Interventions() {
                       data-testid="pomodoro-toggle-btn"
                       aria-label={pomodoroActive ? 'Pause Pomodoro timer' : 'Start 25-minute focus timer'}
                       onClick={() => setPomodoroActive(prev => !prev)}
-                      className="px-6 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                      className={`px-10 py-3.5 rounded-full text-base font-bold shadow-md transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${pomodoroActive ? 'bg-amber-100 text-amber-700 hover:bg-amber-200 shadow-amber-200/50' : 'bg-primary text-white hover:bg-primary/90 shadow-primary/20'}`}
                     >
                       {pomodoroActive ? 'Pause' : 'Start Focus'}
                     </button>

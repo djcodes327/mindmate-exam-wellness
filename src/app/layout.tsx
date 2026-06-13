@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark h-full antialiased"
+      className="h-full antialiased text-slate-800"
     >
       <head>
         <style>{`
@@ -43,7 +43,7 @@ export default function RootLayout({
           }
         `}</style>
       </head>
-      <body className="min-h-full flex flex-col bg-slate-900 text-slate-50">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/20">
         <a 
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-violet-600 focus:text-white focus:rounded-lg focus:ring-2 focus:ring-white"
