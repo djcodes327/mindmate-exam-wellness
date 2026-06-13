@@ -62,10 +62,11 @@ export default function Onboarding() {
                 <input
                   type="text"
                   autoFocus
+                  data-testid="name-input"
                   placeholder="Your first name"
                   value={data.name}
                   onChange={(e) => setData({ ...data, name: e.target.value })}
-                  className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-4 text-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all placeholder:text-slate-600"
+                  className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-4 text-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 transition-all placeholder:text-slate-600"
                 />
               </motion.div>
             )}
@@ -75,15 +76,19 @@ export default function Onboarding() {
                 <h2 className="text-3xl font-bold mb-2">Hey {data.name},</h2>
                 <p className="text-slate-400 mb-8">Which exam are you currently preparing for?</p>
                 <div className="grid grid-cols-2 gap-3">
-                  {["JEE", "NEET", "UPSC", "CAT", "GATE", "Board Exams"].map((exam) => (
-                    <button
-                      key={exam}
-                      onClick={() => setData({ ...data, examType: exam })}
-                      className={`py-3 px-4 rounded-xl border text-left font-medium transition-all ${data.examType === exam ? "bg-violet-600/20 border-violet-500 text-violet-300" : "bg-slate-900/50 border-slate-700 text-slate-300 hover:border-slate-500"}`}
-                    >
-                      {exam}
-                    </button>
-                  ))}
+                  {["JEE", "NEET", "UPSC", "CAT", "GATE", "Board Exams"].map((exam) => {
+                    const testId = `exam-picker-${exam === "Board Exams" ? "board" : exam.toLowerCase()}`;
+                    return (
+                      <button
+                        key={exam}
+                        data-testid={testId}
+                        onClick={() => setData({ ...data, examType: exam })}
+                        className={`py-3 px-4 rounded-xl border text-left font-medium transition-all focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 ${data.examType === exam ? "bg-violet-600/20 border-violet-500 text-violet-300" : "bg-slate-900/50 border-slate-700 text-slate-300 hover:border-slate-500"}`}
+                      >
+                        {exam}
+                      </button>
+                    );
+                  })}
                 </div>
               </motion.div>
             )}
@@ -94,9 +99,10 @@ export default function Onboarding() {
                 <p className="text-slate-400 mb-8">When is your target exam date? We'll help manage your pace.</p>
                 <input
                   type="date"
+                  data-testid="date-input"
                   value={data.examDate}
                   onChange={(e) => setData({ ...data, examDate: e.target.value })}
-                  className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-4 text-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all text-slate-200"
+                  className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-4 text-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 transition-all text-slate-200"
                 />
               </motion.div>
             )}
@@ -109,11 +115,12 @@ export default function Onboarding() {
                   <span className="text-5xl font-bold text-violet-400">{data.studyHours}h</span>
                   <input
                     type="range"
+                    data-testid="study-hours-slider"
                     min="1"
                     max="16"
                     value={data.studyHours}
                     onChange={(e) => setData({ ...data, studyHours: parseInt(e.target.value) })}
-                    className="w-full accent-violet-500"
+                    className="w-full accent-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950 rounded-lg"
                   />
                   <div className="flex justify-between w-full text-slate-500 text-sm">
                     <span>1h</span>
@@ -127,17 +134,17 @@ export default function Onboarding() {
 
           <div className="mt-8 pt-4 border-t border-slate-700/50 flex justify-between">
             {step > 1 ? (
-              <Button variant="ghost" onClick={prevStep} className="text-slate-400 hover:text-white">Back</Button>
+              <Button variant="ghost" onClick={prevStep} className="text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950">Back</Button>
             ) : (
               <div /> // Placeholder for spacing
             )}
             
             {step < 4 ? (
-              <Button onClick={nextStep} disabled={isNextDisabled()} className="bg-violet-600 hover:bg-violet-500 text-white px-8 rounded-full">
+              <Button data-testid="next-step-btn" onClick={nextStep} disabled={isNextDisabled()} className="bg-violet-600 hover:bg-violet-500 text-white px-8 rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950">
                 Next
               </Button>
             ) : (
-              <Button onClick={handleFinish} className="bg-emerald-600 hover:bg-emerald-500 text-white px-8 rounded-full">
+              <Button data-testid="next-step-btn" onClick={handleFinish} className="bg-emerald-600 hover:bg-emerald-500 text-white px-8 rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950">
                 Complete Setup
               </Button>
             )}

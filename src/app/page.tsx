@@ -5,7 +5,25 @@ import * as motionReact from "framer-motion/client";
 
 export default function Home() {
   return (
-    <main className="flex-1 flex flex-col items-center justify-center p-6 bg-slate-900 text-slate-50 relative overflow-hidden">
+    <main className="flex-1 flex flex-col items-center justify-center p-6 bg-slate-900 text-slate-50 relative overflow-hidden" role="main">
+      {/* CSS Keyframe Style */}
+      <style>{`
+        @keyframes gradient-shift {
+          0% { background-position: 0% center }
+          100% { background-position: 200% center }
+        }
+      `}</style>
+
+      {/* Subtle Dot Grid Background Overlay */}
+      <div 
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)',
+          backgroundSize: '32px 32px'
+        }}
+      />
+
       {/* Background decoration */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-violet-600/20 blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-emerald-600/20 blur-[100px] pointer-events-none" />
@@ -26,7 +44,7 @@ export default function Home() {
         </div>
 
         <div className="space-y-6 pt-4">
-          <div className="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 p-6 rounded-2xl text-left">
+          <div className="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 p-6 rounded-2xl text-left hover:bg-white/10 hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/10 transition-all duration-300">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-violet-500/20 flex items-center justify-center shrink-0">
                 <span className="text-xl">🧠</span>
@@ -40,12 +58,24 @@ export default function Home() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/onboarding" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto bg-violet-600 hover:bg-violet-500 text-white rounded-full px-8 py-6 text-lg transition-transform hover:scale-105">
+              <Button 
+                size="lg" 
+                className="w-full sm:w-auto text-white rounded-full px-8 py-6 text-lg transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                style={{
+                  background: 'linear-gradient(90deg, #7C3AED, #6366F1, #7C3AED)',
+                  backgroundSize: '200% auto',
+                  animation: 'gradient-shift 3s linear infinite'
+                }}
+              >
                 Get Started
               </Button>
             </Link>
             <Link href="/login" className="w-full sm:w-auto">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto border-slate-600 text-slate-300 hover:text-white hover:bg-slate-800 rounded-full px-8 py-6 text-lg">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="w-full sm:w-auto border-slate-600 text-slate-300 hover:text-white hover:bg-slate-800 rounded-full px-8 py-6 text-lg focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+              >
                 I already have an account
               </Button>
             </Link>

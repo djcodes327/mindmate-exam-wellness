@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI, SchemaType, Schema } from "@google/generative-ai";
 
+/**
+ * POST /api/analyze
+ * Analyzes a student's journal entry using gemini-2.5-flash.
+ * @param request - Contains moodScore, stressLevel, journalText, 
+ *   examType, daysLeft
+ * @returns JSON with primaryEmotion, burnoutRisk, confidenceScore,
+ *   triggers[], positiveSignals[], aiInsight
+ */
 export async function POST(req: Request) {
   try {
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY as string);

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getUserProfile, UserProfile } from "@/lib/storage";
+import { getUserProfile, getDaysRemaining, UserProfile } from "@/lib/storage";
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -26,6 +26,8 @@ export default function Navigation() {
     return null;
   }
 
+  const daysLeft = profile ? getDaysRemaining(profile.examDate) : 0;
+
   const links = [
     { href: "/dashboard", label: "Dashboard", icon: "📊" },
     { href: "/checkin", label: "Daily Check-in", icon: "✏️" },
@@ -42,8 +44,12 @@ export default function Navigation() {
             <span className="hidden sm:inline">ExamSaathi AI</span>
           </Link>
           {profile && (
-            <span className="text-xs bg-slate-800 text-slate-400 border border-slate-700 px-2.5 py-0.5 rounded-full font-medium">
-              {profile.examType}
+            <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium border transition-all ${
+              daysLeft < 30 
+                ? 'bg-amber-500/20 border-amber-500/30 text-amber-400 animate-pulse' 
+                : 'bg-violet-500/20 border-violet-500/30 text-violet-400'
+            }`}>
+              {profile.examType} ({daysLeft}d left)
             </span>
           )}
         </div>

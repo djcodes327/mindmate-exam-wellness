@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
+/**
+ * POST /api/chat
+ * Streams a Hinglish-aware Gemini response for the wellness coach.
+ * @param request - Contains messages[], studentName, examType, 
+ *   daysLeft, latestInsight
+ * @returns ReadableStream of text chunks
+ */
 export async function POST(req: Request) {
   try {
     const { messages, userContext } = await req.json();

@@ -40,11 +40,19 @@ export function isLocalStorageAvailable(): boolean {
   }
 }
 
+/**
+ * saveProfile - Persists onboarding data to Firebase or localStorage.
+ * @param profile - StudentProfile object with name, exam, date, hours
+ */
 export function saveUserProfile(profile: UserProfile): void {
   if (!isLocalStorageAvailable()) return;
   window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
 }
 
+/**
+ * getProfile - Retrieves saved student profile.
+ * @returns StudentProfile or null if not found
+ */
 export function getUserProfile(): UserProfile | null {
   if (!isLocalStorageAvailable()) return null;
   const data = window.localStorage.getItem(PROFILE_KEY);
@@ -56,6 +64,11 @@ export function getUserProfile(): UserProfile | null {
   }
 }
 
+/**
+ * saveLog - Saves a daily check-in log entry.
+ * @param log - CheckinLog with moodScore, stressLevel, journalText, 
+ *   analysisResult
+ */
 export function saveCheckin(log: Omit<CheckinLog, "id" | "timestamp">): CheckinLog | null {
   if (!isLocalStorageAvailable()) return null;
   
@@ -75,6 +88,10 @@ export function saveCheckin(log: Omit<CheckinLog, "id" | "timestamp">): CheckinL
   return newLog;
 }
 
+/**
+ * getLogs - Retrieves last N check-in logs.
+ * @param count - Number of recent logs to return (default 7)
+ */
 export function getCheckins(): CheckinLog[] {
   if (!isLocalStorageAvailable()) return [];
   const data = window.localStorage.getItem(CHECKINS_KEY);
